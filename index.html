@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecSheet Maker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>RecSheet Maker</h1>
+        </header>
+
+        <main>
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <p>MOVファイルをドラッグ＆ドロップ</p>
+                    <span class="small-text">または ファイルを選択</span>
+                    <input type="file" id="file-input" accept=".mov,video/quicktime,video/mp4" hidden multiple>
+                </div>
+            </div>
+
+            <div class="actions" id="actions-area" style="display: none;">
+                <div class="template-selector">
+                    <label for="template-input" class="btn btn-secondary">
+                        テンプレートを選択
+                        <input type="file" id="template-input" accept=".xlsx" hidden>
+                    </label>
+                    <span id="template-filename" class="small-text">テンプレートが選択されていません</span>
+                </div>
+                <div class="filler-input-container">
+                    <input type="text" id="filler-name-input" class="input-text" placeholder="記入者氏名"
+                        autocomplete="name">
+                </div>
+                <button id="export-btn" class="btn btn-primary" disabled>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    テンプレートに書き出し
+                </button>
+                <button id="clear-btn" class="btn btn-outline">クリア</button>
+            </div>
+
+            <div id="result-list" class="result-list">
+                <div class="list-header">
+                    <span class="col-name">ファイル名</span>
+                    <span class="col-duration">尺 (秒+コマ)</span>
+                    <span class="col-frames">フレーム</span>
+                    <span class="col-sec">秒数</span>
+                    <span class="col-status">状態</span>
+                </div>
+                <div id="list-items">
+                    <!-- ここにファイルごとの結果が追加される -->
+                </div>
+                <div id="total-area" class="total-row" style="display: none;">
+                    <span class="col-name">合計</span>
+                    <span id="total-duration" class="col-duration">0 + 0</span>
+                    <span id="total-frames" class="col-frames">0</span>
+                    <span id="total-sec" class="col-sec">0.000 sec</span>
+                    <span class="col-status"></span>
+                </div>
+            </div>
+
+            <div id="summary-area" class="summary-area" style="display: none;">
+                <div class="summary-card">
+                    <h3>本撮</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <span class="label">ファイル数</span>
+                            <span id="count-01" class="value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">合計</span>
+                            <span id="duration-01" class="value">0+0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <h3>リテイク撮</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <span class="label">ファイル数</span>
+                            <span id="count-02" class="value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">合計</span>
+                            <span id="duration-02" class="value">0+0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <h3>タイミング撮</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <span class="label">ファイル数</span>
+                            <span id="count-T" class="value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">合計</span>
+                            <span id="duration-T" class="value">0+0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <h3>線撮</h3>
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <span class="label">ファイル数</span>
+                            <span id="count-S" class="value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">合計</span>
+                            <span id="duration-S" class="value">0+0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        
+    </div>
+    <!-- ExcelJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>処理中...</p>
+        </div>
+    </div>
+    <div id="complete-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content complete-content">
+            <div class="complete-icon">✓</div>
+            <p id="complete-message"></p>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+
+</html>
